@@ -1,16 +1,27 @@
+### Previous configuration
 
-Easy way - full included launcher ([apm.launch](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/launch/apm.launch))
+Tested with Arducopter 4.0.7
 
-Data received from Optitrack 
+Params required 
+| Param name | Value |
+| --- | ----------- |
+| AHRS_EKF_TYPE | 2 |
+| EK2_ENABLE | 1 |
+| COMPASS_USE | 0 |
+| COMPASS_USE2 | 0 |
+| COMPASS_USE3 | 0 |
+| EK2_GPS_TYPE | 3 |
+| GPS_TYPE | 0 |
+| EK2_POSNE_M_NSE | 1 |
 
-Params required
 
-AHRS_EKF_TYPE 2
-EK2_ENABLE 1
-COMPASS_USE 0
-COMPASS_USE2 0
-COMPASS_USE3 0
-EK2_GPS_TYPE 3
-GPS_TYPE 0
-EK2_POSNE_M_NSE 1
+***
+
+The easy way is using the all-included launcher ([apm.launch](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/launch/apm.launch)) with:
+
+* (UAL)[https://github.com/grvcTeam/grvc-ual]
+* VRPN client - to get data from Optitrack Server (edit to match with your)
+* (apm_bridge script)[https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/scripts/apm_bridge.py] - to send position data using the ROS topic mavros/vision/pose . This transmition must be limited to 30Hz as max rate
+* (set_origin script)[https://github.com/grvcTeam/grvc-utils/blob/master/handy_tools/scripts/set_origin.py] - required to init the gps in a faked position
+
 
