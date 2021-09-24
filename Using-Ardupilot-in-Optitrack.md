@@ -2,7 +2,8 @@
 
 * Tested with Arducopter 4.0.7
 
-* Params required 
+* Params required
+
 | Param name | Value |
 | --- | ----------- |
 | AHRS_EKF_TYPE | 2 |
