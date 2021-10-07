@@ -1,24 +1,35 @@
-### Previous configuration
+## Previous configuration
 
-* Tested with Arducopter 4.0.7
+Tested with Arducopter 4.0.7
 
-* Params required
+### Parameters required
+
+#### Connection
+
+Configure the serial comunication with the onboard flight computer using TELEM2 port:
+- SERIAL2_PROTOCOL = 2 (MAVLink2)
+- SERIAL2_BAUD = 921 (921600 bauds)
+
+Enable data stream over the serial port:
+- SR2_* = 10 (10 Hz)
+
+#### Estimator
 
 | Param name | Value |
 | --- | ----------- |
 | AHRS_EKF_TYPE | 2 |
 | EK2_ENABLE | 1 |
+| EK3_ENABLE | 0 |
+| EK2_GPS_TYPE | 3 |
+| EK2_POSNE_M_NSE | 1 |
 | COMPASS_USE | 0 |
 | COMPASS_USE2 | 0 |
 | COMPASS_USE3 | 0 |
-| EK2_GPS_TYPE | 3 |
 | GPS_TYPE | 0 |
-| EK2_POSNE_M_NSE | 1 |
-
 
 ***
 
-The easy way is using the all-included launcher ([apm.launch](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/launch/apm.launch)) with:
+The easiest way is using the all-included launcher ([apm.launch](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/launch/apm.launch)) with:
 
 * [UAL](https://github.com/grvcTeam/grvc-ual)
 * VRPN client - to get data from Optitrack Server (edit to match with your)
