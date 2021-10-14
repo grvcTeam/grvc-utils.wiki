@@ -2,7 +2,16 @@
 
 Tested with Arducopter 4.0.7
 
+### Dependencies
+Install pymavlink needed in [set_origin.py](https://github.com/grvcTeam/grvc-utils/blob/master/handy_tools/scripts/set_origin.py) script
+
+```
+pip install pymavlink
+```
+
+
 ### Parameters required
+Set the following parameters in ArduPilot to enable external navigation
 
 #### Connection
 
@@ -27,13 +36,17 @@ Enable data stream over the serial port:
 | COMPASS_USE3 | 0 |
 | GPS_TYPE | 0 |
 
-***
+## Running
 
-The easiest way is using the all-included launcher ([apm.launch](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/launch/apm.launch)) with:
+The easiest way is using the all-included ROS launcher ([apm.launch](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/launch/apm.launch)) with:
 
 * [UAL](https://github.com/grvcTeam/grvc-ual)
 * VRPN client - to get data from Optitrack Server (edit to match with your)
 * [apm_bridge script](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/scripts/apm_bridge.py) - to send position data using the ROS topic mavros/vision/pose . This transmition must be limited to 30Hz as max rate
 * [set_origin script](https://github.com/grvcTeam/grvc-utils/blob/master/handy_tools/scripts/set_origin.py) - required to init the gps in a faked position
 
+To run it execute the following command
+```
+roslaunch mocap_bridge apm.launch
+```
 
