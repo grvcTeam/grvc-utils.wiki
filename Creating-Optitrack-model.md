@@ -2,7 +2,7 @@
 
 To create a model of your platform, first you need to put the markers on it. The minimun recommended number of markers is 4. You have to put them in such a way that they are not aligned and in different planes. Once the markers are put, you have to position the UAV with the X axis (red) aligned with the Optitrack X axis as shown in the folowing image:
 
-<p align="center"><img width=100% src="img/Motive/axis.jpg" /></p>
+![](img/Motive/axis.jpg)
 
 > In FLU (Front, Left and Up) representation, the X axis is defined towards the front of the vehicle.
 
