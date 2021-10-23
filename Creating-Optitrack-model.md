@@ -46,7 +46,7 @@ Here, in **Local Interface** we see 3 IP addresses:
 * 192.168.0.xxx
 * 169.254.17.xxx
 
-You need to select the IP address of the network interface that is connected to the router where the UAV flight computer connects. In this case 192.168.0.xxx. The las 3 digits may vary so you have to memorize them to configure the UAV flight computer.
+You must select the IP address of the same network as the UAV flight computer. In this case 192.168.0.xxx. The las 3 digits may vary so you have to memorize them to configure the UAV flight computer.
 
 > _localhost_ streams to the local machine, so we don't want it; and _169.254.17.xxx_ is the Optitrack cameras network, it is not recommended to stream to the cameras network.
 
