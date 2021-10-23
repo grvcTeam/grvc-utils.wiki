@@ -45,7 +45,16 @@ The easiest way is using the all-included ROS launcher ([apm.launch](https://git
 * [apm_bridge script](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/scripts/apm_bridge.py) - to send position data using the ROS topic mavros/vision/pose . This transmition must be limited to 30Hz as max rate
 * [set_origin script](https://github.com/grvcTeam/grvc-utils/blob/master/handy_tools/scripts/set_origin.py) - required to init the gps in a faked position
 
-To run it execute the following command
+Before to run you need to check some data in the [apm.launch](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/launch/apm.launch) file. First go to the [mocap_bridge](https://github.com/grvcTeam/grvc-utils/tree/master/mocap_bridge/launch) package and then edit the [apm.launch](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/launch/apm.launch) file using nano for example:
+
+```
+roscd mocap_bridge
+nano launch/apm.launch
+```
+
+Set the `robot_model` argument. This is the name of the model that is selected in the Motive application. `server_ip` argument is the IP address of the server running. You can see how to check it [here](https://github.com/grvcTeam/grvc-utils/wiki/Creating-Optitrack-model#data-streaming). Once you have modified the two parameters close nano saving the changes pressing Ctrl+X.
+
+Finally, run [apm.launch](https://github.com/grvcTeam/grvc-utils/blob/master/mocap_bridge/launch/apm.launch) executing the following command:
 ```
 roslaunch mocap_bridge apm.launch
 ```
