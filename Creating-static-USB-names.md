@@ -40,3 +40,21 @@ Now you need to reload and restart the udev service in order to take effect:
 sudo service udev reload
 sudo service udev restart
 ```
+
+### Assign by serial number
+In some cases you connect two or more device of the same type and vendor, so the idVendor and idProduct are the same. In that case you need to add some extra info in the .rules file. This info may be some unique parameter like the serial number of the device. To find that you may write the following in the terminal:
+
+```bash
+sudo lsusb -d 0403:6001 -v | grep iSerial
+```
+
+where you have to replace 0403:6001 by the idVendor:idProduct of your device. The output of this command is:
+```bash
+  iSerial                 3 FTACTWRD
+```
+"FTACTWRD" is the serial number of the device, write it down on a piece of paper. Now edit the .rules file:
+```yaml
+# set the udev rule , make the device_port be fixed
+#
+KERNEL=="ttyUSB*", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="FTACTWRD", MODE:="0777", SYMLINK+="<some_name>"
+```
