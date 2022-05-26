@@ -67,3 +67,33 @@ Save and restart the service:
 sudo service udev reload
 sudo service udev restart
 ```
+
+### Assign by USB port number
+Finally, if two or more devices have the same serial number or a null serial, the unique solution is to assign the name directly to the USB port it is connected. To get the port, type in the terminal:
+```bash
+udevadm info -a -n /dev/ttyUSB0 | grep -i kernels
+```
+it will output something like
+```bash
+    KERNELS=="ttyUSB0"
+    KERNELS=="1-2:1.0"
+    KERNELS=="1-2"
+    KERNELS=="usb1"
+    KERNELS=="0000:00:14.0"
+    KERNELS=="pci0000:00"
+```
+
+The USB port is `"1-2:1.0"`, just the next line of the dynamic USB name (`"ttyUSB0"`). Now edit the .rules file and set the `KERNELS` parameter to the USB port value.
+
+```yaml
+# set the udev rule , make the device_port be fixed
+#
+KERNELS=="1-2:1.0", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", MODE:="0777", SYMLINK+="<some_name>"
+```
+
+Again, save and restart the service:
+
+```bash
+sudo service udev reload
+sudo service udev restart
+```
