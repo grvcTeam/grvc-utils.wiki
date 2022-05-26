@@ -1,5 +1,7 @@
 When you plug a USB device on Linux it can be accessed in the `/dev` folder. If you only plug one device, its name probably will be `/dev/ttyUSB0`. This name is assigned automatically by the operating system. If you plug more than one device it may supposse a worry, because you don't know which is which. i.e. if you have a FCU, a RPLIDAR and a SF11 altimeter all connected via USB you will find all of them in `/dev/ttyUSB0`, `/dev/ttyUSB1` and `/dev/ttyUSB2`. This is solved creating static symlink names using udev rules.
 
+## Creating udev rule
+### Assing by Vendor ID and Product ID
 In most cases, only two things will be necessary: the Vendor ID (idVendor) and the Product ID (idProduct).
 First of all you need to localize the idVendor and the idProduct of the USB device you want to set a static name. You can write the following in the terminal:
 
@@ -20,7 +22,6 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 The device we will set a static name is the number 6 on the Bus 1: "_Cygnal Integrated Products, Inc. CP210x UART Bridge / myAVR mySmartUSB light_". The VID and PID are separated by a colon like idVendor:idProduct, in our case idVendor=10c4 and idProduct=ea60.
 
-## Creating udev rule
 You will create a file in `/etc/udev/rules.d` using
 ```bash
 sudo nano /etc/udev/rules.d/<some_name>.rules
