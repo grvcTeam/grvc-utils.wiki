@@ -52,9 +52,18 @@ where you have to replace 0403:6001 by the idVendor:idProduct of your device. Th
 ```bash
   iSerial                 3 FTACTWRD
 ```
+
 "FTACTWRD" is the serial number of the device, write it down on a piece of paper. Now edit the .rules file:
+
 ```yaml
 # set the udev rule , make the device_port be fixed
 #
 KERNEL=="ttyUSB*", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="FTACTWRD", MODE:="0777", SYMLINK+="<some_name>"
+```
+
+Save and restart the service:
+
+```bash
+sudo service udev reload
+sudo service udev restart
 ```
