@@ -45,7 +45,7 @@ sudo service udev restart
 In some cases you connect two or more device of the same type and vendor, so the idVendor and idProduct are the same. In that case you need to add some extra info in the .rules file. This info may be some unique parameter like the serial number of the device. To find that you may write the following in the terminal:
 
 ```bash
-sudo lsusb -d 0403:6001 -v | grep iSerial
+sudo lsusb -d 0403:6001 -v | grep -i iSerial
 ```
 
 where you have to replace 0403:6001 by the idVendor:idProduct of your device. The output of this command is:
