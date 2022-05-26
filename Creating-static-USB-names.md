@@ -12,13 +12,13 @@ The output will look like:
 ```bash
 Bus 001 Device 003: ID 06cb:00bd Synaptics, Inc. 
 Bus 001 Device 002: ID 04f2:b67c Chicony Electronics Co., Ltd 
-Bus 001 Device 046: ID 10c4:ea60 Cygnal Integrated Products, Inc. CP210x UART Bridge / myAVR mySmartUSB light
+Bus 001 Device 006: ID 10c4:ea60 Cygnal Integrated Products, Inc. CP210x UART Bridge / myAVR mySmartUSB light
 Bus 001 Device 005: ID 8087:0029 Intel Corp. 
 Bus 001 Device 004: ID 058f:9540 Alcor Micro Corp. AU9540 Smartcard Reader
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ```
 
-The device we will set a static name is the number 46 on the Bus 1: "_Cygnal Integrated Products, Inc. CP210x UART Bridge / myAVR mySmartUSB light_". The VID and PID are separated by a colon like idVendor:idProduct, in our case idVendor=10c4 and idProduct=ea60.
+The device we will set a static name is the number 6 on the Bus 1: "_Cygnal Integrated Products, Inc. CP210x UART Bridge / myAVR mySmartUSB light_". The VID and PID are separated by a colon like idVendor:idProduct, in our case idVendor=10c4 and idProduct=ea60.
 
 ## Creating udev rule
 You will create a file in `/etc/udev/rules.d` using
