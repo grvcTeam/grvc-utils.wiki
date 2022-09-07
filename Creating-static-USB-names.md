@@ -89,7 +89,7 @@ The USB port is `"1-2:1.0"`, just the next line of the dynamic USB name (`"ttyUS
 ```yaml
 # set the udev rule , make the device_port be fixed
 #
-KERNELS=="1-2:1.0", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", MODE:="0777", SYMLINK+="<some_name>"
+KERNELS=="1-2:1.0", MODE:="0777", SYMLINK+="<some_name>"
 ```
 
 Again, save and restart the service:
